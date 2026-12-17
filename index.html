@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katalog DapurBening</title>
+
+  <!-- Font senada dengan index.html -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- React 18.3.1 UMD & Babel Standalone 7 dari unpkg -->
+  <script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
+
+  <style>
+    :root {
+      --bg-page: #FFF8FA;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #FDEAF2;
+      --bg-tag: #FBE4EE;
+
+      --text-primary: #43202F;
+      --text-secondary: #6B4655;
+      --text-muted: #8A6271;
+      --text-on-primary: #FFFFFF;
+
+      --accent-primary: #B93A6E;
+      --accent-hover: #9C2B59;
+      --border-subtle: #F6D5E2;
+      --error-color: #DC2626;
+      --shadow-sm: 0 1px 3px rgba(120, 45, 75, 0.06), 0 1px 2px rgba(120, 45, 75, 0.04);
+
+      --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --radius-card: 16px;
+      --radius-control: 10px;
+      --radius-pill: 9999px;
+      --container-max: 1080px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding: 24px 16px 48px;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: 0 4px 16px rgba(120, 45, 75, 0.05);
+    }
+
+    .navbar::before {
+      content: '';
+      display: block;
+      height: 3px;
+      background: linear-gradient(90deg, #F472B6 0%, #F9A8D4 55%, #FBCFE8 100%);
+    }
+
+    .navbar-inner {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .navbar-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .navbar-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-pill);
+      object-fit: cover;
+      border: 2px solid #FBCFE8;
+      background-color: var(--bg-surface);
+      box-shadow: 0 2px 8px rgba(244, 114, 182, 0.22);
+      flex-shrink: 0;
+    }
+
+    .navbar-brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .navbar-brand-name {
+      font-family: var(--font-heading);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .navbar-brand-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .navbar-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-control);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .navbar-links {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .navbar-links.is-open {
+      display: flex;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background-color: var(--bg-subtle);
+      color: var(--accent-primary);
+    }
+
+    .nav-link--active {
+      background-color: var(--bg-subtle);
+      color: var(--accent-primary);
+    }
+
+    .nav-link--cta {
+      background-color: var(--accent-primary);
+      color: var(--text-on-primary);
+      box-shadow: 0 2px 8px rgba(185, 58, 110, 0.2);
+    }
+
+    .nav-link--cta:hover {
+      background-color: var(--accent-hover);
+      color: var(--text-on-primary);
+      transform: translateY(-1px);
+    }
+
+    @media (min-width: 768px) {
+      .navbar-inner {
+        padding: 12px 24px;
+        flex-wrap: nowrap;
+      }
+
+      .navbar-logo {
+        width: 50px;
+        height: 50px;
+      }
+
+      .navbar-toggle {
+        display: none;
+      }
+
+      .navbar-links {
+        display: flex;
+        width: auto;
+        flex-direction: row;
+        align-items: center;
+        gap: 6px;
+        padding-top: 0;
+        border-top: none;
+      }
+    }
+
+    /* Hero Section */
+    .hero-section {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #FFF1F5 0%, #FCE7F3 52%, #FBCFE8 100%);
+      border-bottom: 1px solid #F9A8D4;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url('./logo_dapurbening.jpg');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.16;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding: 44px 16px 40px;
+      text-align: center;
+    }
+
+    .hero-copy {
+      max-width: 780px;
+      margin-inline: auto;
+    }
+
+    .catalog-title {
+      font-family: var(--font-heading);
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--text-primary);
+    }
+
+    .catalog-subtitle {
+      font-size: 16px;
+      color: var(--text-secondary);
+      margin-top: 8px;
+      margin-inline: auto;
+      margin-bottom: 18px;
+      max-width: 600px;
+    }
+
+    .count-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-surface);
+      color: var(--accent-primary);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Tata letak katalog: sidebar filter kategori kiri + area produk kanan */
+    .catalog-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .category-sidebar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .category-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 44px;
+      padding: 10px 16px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-control);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .category-btn:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    .category-btn--active {
+      background-color: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: var(--text-on-primary);
+      font-weight: 600;
+    }
+
+    .category-btn--active:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: var(--text-on-primary);
+    }
+
+    .catalog-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* Bar Pencarian di atas grid produk */
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .filter-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 16px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-control);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 15px;
+      outline: none;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .filter-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .filter-input:focus {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(185, 58, 110, 0.15);
+    }
+
+    .price-info {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Grid responsif: 1 kolom di HP, 2 di tablet, 3 di desktop */
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .hero-inner {
+        padding: 60px 24px 44px;
+      }
+
+      .container {
+        padding: 36px 24px 96px;
+      }
+
+      .catalog-title {
+        font-size: 36px;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .catalog-layout {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 24px;
+      }
+
+      .category-sidebar {
+        width: 210px;
+        flex-shrink: 0;
+        flex-direction: column;
+        gap: 10px;
+        position: sticky;
+        top: 92px;
+      }
+
+      .category-btn {
+        width: 100%;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+    }
+
+    /* Kartu Produk */
+    .product-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 10px;
+      box-shadow: 0 6px 20px rgba(185, 58, 110, 0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      border-color: #F9A8D4;
+      box-shadow: 0 18px 34px rgba(185, 58, 110, 0.18);
+    }
+
+    .card-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 18px;
+      background: radial-gradient(circle at 50% 40%, #FFFFFF 0%, #FFF0F6 55%, #FBD5E5 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: transparent;
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover .card-thumb {
+      transform: scale(1.07);
+    }
+
+    .card-thumb-fallback {
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-subtle);
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .card-body {
+      padding: 14px 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      flex: 1;
+      background-color: var(--bg-surface);
+    }
+
+    .card-category {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: var(--shadow-sm);
+      color: var(--accent-primary);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .card-title {
+      font-family: var(--font-heading);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text-primary);
+    }
+
+    .card-description {
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .card-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .card-meta-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-subtle);
+      color: var(--accent-primary);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 12px;
+      border-top: 2px dashed var(--border-subtle);
+    }
+
+    .card-price {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent-primary);
+    }
+
+    .card-unit {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 44px;
+      margin-top: 6px;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      background-color: var(--accent-primary);
+      color: var(--text-on-primary);
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .whatsapp-btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    /* Status Loading & Error */
+    .state-banner {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 28px 20px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .state-banner--error {
+      border-color: #FECACA;
+      background-color: #FEF2F2;
+    }
+
+    .state-title {
+      font-family: var(--font-heading);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .state-banner--error .state-title {
+      color: var(--error-color);
+    }
+
+    .state-text {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .retry-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: var(--radius-control);
+      background-color: var(--accent-primary);
+      color: var(--text-on-primary);
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .retry-btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    /* Skeleton saat loading */
+    .skeleton-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .skeleton-box {
+      background-color: var(--bg-tag);
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+
+    .skeleton-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+    }
+
+    .skeleton-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .skeleton-line {
+      height: 16px;
+      border-radius: 6px;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    /* Layanan Chat WhatsApp Mengambang di pojok kanan bawah */
+    .floating-wa {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px 6px 6px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 10px 28px rgba(120, 45, 75, 0.14);
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .floating-wa:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(120, 45, 75, 0.18);
+    }
+
+    .floating-wa-avatar-wrap {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+    }
+
+    .floating-wa-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-pill);
+      object-fit: cover;
+      border: 2px solid #FBCFE8;
+      background-color: var(--bg-surface);
+    }
+
+    .floating-wa-badge {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      width: 22px;
+      height: 22px;
+      border-radius: var(--radius-pill);
+      background-color: #25D366;
+      color: #FFFFFF;
+      border: 2px solid var(--bg-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .floating-wa-text {
+      display: none;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .floating-wa-title {
+      font-family: var(--font-heading);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .floating-wa-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    @media (min-width: 480px) {
+      .floating-wa-text {
+        display: flex;
+      }
+    }
+
+    /* Ulasan Section */
+    .testimonial-section {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      padding: 56px 16px 96px;
+    }
+
+    .testimonial-section::before,
+    .testimonial-section::after {
+      content: '';
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-subtle);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .testimonial-section::before {
+      top: -120px;
+      left: -120px;
+    }
+
+    .testimonial-section::after {
+      bottom: -120px;
+      right: -120px;
+    }
+
+    .testimonial-inner {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+    }
+
+    .testimonial-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .testimonial-title {
+      font-family: var(--font-heading);
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .testimonial-title-accent {
+      color: var(--accent-primary);
+    }
+
+    .testimonial-subtitle {
+      font-size: 15px;
+      color: var(--text-secondary);
+      max-width: 580px;
+      margin: 10px auto 0;
+      line-height: 1.65;
+    }
+
+    .testimonial-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .testimonial-nav-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+      color: var(--accent-primary);
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(120, 45, 75, 0.08);
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .testimonial-nav-btn:hover {
+      background-color: var(--bg-subtle);
+      transform: scale(1.04);
+    }
+
+    .testimonial-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .testimonial-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(120, 45, 75, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .testimonial-quote-mark {
+      color: #F9A8D4;
+      line-height: 1;
+      display: inline-flex;
+    }
+
+    .testimonial-quote {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 6px;
+    }
+
+    .testimonial-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-subtle);
+      color: var(--accent-primary);
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .testimonial-avatar--highlight {
+      background-color: var(--accent-primary);
+      color: var(--text-on-primary);
+    }
+
+    .testimonial-name {
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .testimonial-role {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .testimonial-controls {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .testimonial-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .testimonial-dot {
+      width: 24px;
+      height: 4px;
+      border: none;
+      border-radius: var(--radius-pill);
+      background-color: var(--border-subtle);
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 0.15s ease, width 0.15s ease;
+    }
+
+    .testimonial-dot--active {
+      background-color: var(--accent-primary);
+      width: 30px;
+    }
+
+    .testimonial-mobile-arrows {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .testimonial-mobile-arrows .testimonial-nav-btn {
+      display: inline-flex;
+    }
+
+    @media (min-width: 640px) {
+      .testimonial-section {
+        padding: 68px 24px 96px;
+      }
+
+      .testimonial-title {
+        font-size: 32px;
+      }
+
+      .testimonial-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .testimonial-nav-btn {
+        display: inline-flex;
+      }
+
+      .testimonial-mobile-arrows {
+        display: none;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .testimonial-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* Footer */
+    .site-footer {
+      background: linear-gradient(180deg, #FFF1F5 0%, #FCE7F3 62%, #FBCFE8 100%);
+      border-top: 2px solid #F9A8D4;
+      padding: 48px 16px 88px;
+      color: var(--text-secondary);
+    }
+
+    .footer-inner {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .footer-heading {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      position: relative;
+    }
+
+    .footer-heading::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 40px;
+      height: 3px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, #F472B6 0%, #FBCFE8 100%);
+    }
+
+    .footer-text {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+
+    .footer-contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 36px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .footer-contact-link:hover {
+      color: var(--accent-primary);
+    }
+
+    .footer-bottom {
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(244, 114, 182, 0.45);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-copy {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    @media (min-width: 640px) {
+      .site-footer {
+        padding: 60px 24px 96px;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 36px;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .footer-grid {
+        grid-template-columns: 1.25fr 1fr 1fr;
+        gap: 44px;
+      }
+    }
+
+    html { scroll-behavior: smooth; }
+    #beranda, #katalog, #ulasan, #pengiriman, #kontak { scroll-margin-top: 92px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .product-card, .card-thumb { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    // Alamat pengiriman DapurBening
+    const ALAMAT_PENGIRIMAN = 'Jl. Jatibening Baru, Pondok Gede, Bekasi, Jawa Barat, Indonesia';
+
+    // Daftar pilihan filter kategori resmi DapurBening
+    const ORDER_TYPES = ['Semua', 'Snack Box', 'Makanan', 'Minuman', 'Dessert'];
+
+    // 1. Komponen kartu produk: membaca data langsung dari produk.json
+    function ProductCard({ product }) {
+      const [imageError, setImageError] = useState(false);
+      const hasImage = Boolean(product.thumbnail) && !imageError;
+      const nama = product.title || 'Menu DapurBening';
+      const formattedPrice = new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0,
+      }).format(Number(product.price || 0));
+
+      const minOrderText = product.min_order || 'Tanya admin';
+      const availabilityText = product.availability || 'Atur jadwal via WA';
+      const whatsappText = `Halo DapurBening, saya mau pesan ${nama} (${minOrderText}). Apakah jadwalnya masih tersedia?`;
+      const whatsappUrl = `https://wa.me/6288905604619?text=${encodeURIComponent(whatsappText)}`;
+
+      return (
+        <article className="product-card">
+          <div className="card-thumb-wrap">
+            {hasImage ? (
+              <img
+                className="card-thumb"
+                src={product.thumbnail}
+                alt={nama}
+                loading="lazy"
+                onError={() => setImageError(true)}
+              />
+            ) : (
+              <div className="card-thumb-fallback">Foto menu segera hadir</div>
+            )}
+            <span className="card-category">{product.category}</span>
+          </div>
+
+          <div className="card-body">
+            <h2 className="card-title">{nama}</h2>
+            <p className="card-description">{product.description}</p>
+
+            <div className="card-meta-row">
+              {product.min_order && (
+                <span className="card-meta-pill">{product.min_order}</span>
+              )}
+              <span className="card-meta-pill">{availabilityText}</span>
+            </div>
+
+            <div className="card-footer">
+              <p className="card-price">{formattedPrice}</p>
+              {product.unit && <span className="card-unit">{product.unit}</span>}
+            </div>
+
+            <a
+              className="whatsapp-btn"
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Pesan lewat WhatsApp
+            </a>
+          </div>
+        </article>
+      );
+    }
+
+    // Komponen Navbar
+    function Navbar() {
+      const [menuOpen, setMenuOpen] = useState(false);
+
+      return (
+        <nav className="navbar" aria-label="Navigasi utama">
+          <div className="navbar-inner">
+            <a href="#beranda" className="navbar-brand">
+              <img
+                src="./logo_dapurbening.jpg"
+                alt="Logo DapurBening"
+                className="navbar-logo"
+              />
+              <span className="navbar-brand-text">
+                <span className="navbar-brand-name">DapurBening</span>
+              </span>
+            </a>
+
+            <button
+              type="button"
+              className="navbar-toggle"
+              aria-expanded={menuOpen}
+              aria-label="Buka menu navigasi"
+              onClick={() => setMenuOpen((prev) => !prev)}
+            >
+              {menuOpen ? 'Tutup' : 'Menu'}
+            </button>
+
+            <div className={`navbar-links ${menuOpen ? 'is-open' : ''}`}>
+              {[
+                ['#beranda', 'Beranda'],
+                ['#katalog', 'Katalog'],
+                ['#ulasan', 'Ulasan'],
+                ['#pengiriman', 'Pengiriman'],
+                ['#kontak', 'Kontak'],
+              ].map(([tujuan, label]) => (
+                <a
+                  key={tujuan}
+                  href={tujuan}
+                  className="nav-link"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </nav>
+      );
+    }
+
+    // Komponen Hero Section
+    function HeroSection({ loading, error, filteredCount, totalCount }) {
+      return (
+        <header className="hero-section" id="beranda">
+          <div className="hero-inner">
+            <div className="hero-copy">
+              <h1 className="catalog-title">Halo, Selamat Datang di DapurBening</h1>
+              <p className="catalog-subtitle">
+                Kami senang dapat menemani acara Anda dengan pilihan snack box, makanan, minuman, dan dessert made-to-order.
+              </p>
+              {!loading && !error && (
+                <span className="count-badge">
+                  Menampilkan {filteredCount} dari {totalCount} menu
+                </span>
+              )}
+            </div>
+          </div>
+        </header>
+      );
+    }
+
+    // Data contoh ulasan pelanggan (untuk demo sebelum ada ulasan asli)
+    const SAMPLE_TESTIMONIALS = [
+      {
+        id: 't-1',
+        name: 'Ibu Ratna Dewi',
+        role: 'Contoh ulasan • Snack Box',
+        quote: '“Snack box rapi, bersih, dan pengirimannya tepat waktu untuk acara rapat sekolah. Anak-anak dan wali murid sangat suka.”',
+      },
+      {
+        id: 't-2',
+        name: 'Ibu Sari Wulandari',
+        role: 'Contoh ulasan • Makanan',
+        quote: '“Pilihan paket tumpeng dan nasi kuningnya lengkap, rasanya konsisten enak. Pemesanan lewat WhatsApp juga cepat dan ramah.”',
+      },
+      {
+        id: 't-3',
+        name: 'Ibu Maya Putri',
+        role: 'Contoh ulasan • Dessert',
+        quote: '“Praktis sekali melihat katalog langsung dari HP, harga jelas beserta minimal order, langsung bisa pesan untuk acara keluarga.”',
+      },
+    ];
+
+    function getInitials(name) {
+      const parts = String(name || 'DB').trim().split(/\s+/);
+      if (parts.length >= 2) {
+        return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
+      }
+      return parts[0].slice(0, 2).toUpperCase();
+    }
+
+    function UlasanalSection() {
+      const [activeSlide, setActiveSlide] = useState(0);
+      const items = SAMPLE_TESTIMONIALS;
+      const cardsPerSlide = 3;
+      const totalSlides = Math.max(1, Math.ceil(items.length / cardsPerSlide));
+      const safeSlide = activeSlide % totalSlides;
+      const startIndex = safeSlide * cardsPerSlide;
+      const visibleItems = items.slice(startIndex, startIndex + cardsPerSlide);
+
+      function handlePrev() {
+        setActiveSlide((prev) => (prev - 1 + totalSlides) % totalSlides);
+      }
+
+      function handleNext() {
+        setActiveSlide((prev) => (prev + 1) % totalSlides);
+      }
+
+      return (
+        <section className="testimonial-section" id="ulasan" aria-label="Ulasan pelanggan">
+          <div className="testimonial-inner">
+            <header className="testimonial-header">
+              <h2 className="testimonial-title">
+                Testimoni Pelanggan <span className="testimonial-title-accent">DapurBening</span>
+              </h2>
+              <p className="testimonial-subtitle">
+                Ulasan di bawah ini hanya contoh, belum berasal dari pelanggan DapurBening.
+              </p>
+            </header>
+
+            <div className="testimonial-stage">
+              <button
+                type="button"
+                className="testimonial-nav-btn"
+                aria-label="Ulasan sebelumnya"
+                onClick={handlePrev}
+              >
+                &#8249;
+              </button>
+
+              <div className="testimonial-grid">
+                {visibleItems.map((item, idx) => (
+                  <article key={item.id} className="testimonial-card">
+                    <span className="testimonial-quote-mark" aria-hidden="true">
+                      <svg width="28" height="22" viewBox="0 0 28 22" fill="currentColor">
+                        <path d="M11.6 0H5.2L0 11.4V22h11.2V10.8H5.8L11.6 0zm16.4 0h-6.4l-5.2 11.4V22H27.6V10.8h-5.4L28 0z" />
+                      </svg>
+                    </span>
+                    <p className="testimonial-quote">{item.quote}</p>
+                    <div className="testimonial-author">
+                      <span
+                        className={`testimonial-avatar ${
+                          idx === 1 ? 'testimonial-avatar--highlight' : ''
+                        }`}
+                      >
+                        {getInitials(item.name)}
+                      </span>
+                      <div>
+                        <p className="testimonial-name">{item.name}</p>
+                        <p className="testimonial-role">{item.role}</p>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                className="testimonial-nav-btn"
+                aria-label="Ulasan berikutnya"
+                onClick={handleNext}
+              >
+                &#8250;
+              </button>
+            </div>
+
+            {totalSlides > 1 && (
+              <div className="testimonial-controls">
+                <div className="testimonial-mobile-arrows">
+                  <button
+                    type="button"
+                    className="testimonial-nav-btn"
+                    aria-label="Ulasan sebelumnya"
+                    onClick={handlePrev}
+                  >
+                    &#8249;
+                  </button>
+                  <button
+                    type="button"
+                    className="testimonial-nav-btn"
+                    aria-label="Ulasan berikutnya"
+                    onClick={handleNext}
+                  >
+                    &#8250;
+                  </button>
+                </div>
+
+                <div className="testimonial-dots" role="tablist" aria-label="Halaman ulasan">
+                  {Array.from({ length: totalSlides }).map((_, index) => (
+                    <button
+                      key={index}
+                      type="button"
+                      role="tab"
+                      aria-selected={safeSlide === index}
+                      aria-label={`Tampilkan ulasan halaman ${index + 1}`}
+                      className={`testimonial-dot ${
+                        safeSlide === index ? 'testimonial-dot--active' : ''
+                      }`}
+                      onClick={() => setActiveSlide(index)}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+      );
+    }
+
+    // Komponen Footer
+    function Footer() {
+      const waUrl = `https://wa.me/6288905604619?text=${encodeURIComponent(
+        'Halo DapurBening, saya ingin memesan menu dari katalog.'
+      )}`;
+
+      return (
+        <footer className="site-footer">
+          <div className="footer-inner">
+            <div className="footer-grid">
+              <div id="pengiriman">
+                <h3 className="footer-heading">Alamat Pengiriman</h3>
+                <address className="footer-text" style={{ fontStyle: 'normal' }}>
+                  {ALAMAT_PENGIRIMAN}
+                </address>
+              </div>
+
+              <div>
+                <h3 className="footer-heading">Jadwal Antar</h3>
+                <p className="footer-text">
+                  Waktu pengantaran dan ketersediaan PO disepakati bersama saat Anda memesan.
+                </p>
+              </div>
+
+              <div id="kontak">
+                <h3 className="footer-heading">Hubungi Kami</h3>
+                <p className="footer-text">Untuk pesanan, pertanyaan, dan saran:</p>
+                <a
+                  href={waUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer-contact-link"
+                >
+                  WhatsApp +62 889-0560-4619
+                </a>
+              </div>
+            </div>
+
+            <div className="footer-bottom">
+              <p className="footer-copy">&copy; {new Date().getFullYear()} DapurBening</p>
+            </div>
+          </div>
+        </footer>
+      );
+    }
+
+    // Komponen Layanan Chat WhatsApp Mengambang
+    function FloatingWhatsApp() {
+      const waMessage = 'Halo DapurBening, saya ingin bertanya tentang menu yang tersedia.';
+      const waUrl = `https://wa.me/6288905604619?text=${encodeURIComponent(waMessage)}`;
+
+      return (
+        <a
+          href={waUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="floating-wa"
+          aria-label="Layanan chat WhatsApp DapurBening"
+        >
+          <span className="floating-wa-avatar-wrap">
+            <img
+              src="./logo_dapurbening.jpg"
+              alt="Layanan Pelanggan DapurBening"
+              className="floating-wa-avatar"
+            />
+            <span className="floating-wa-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.81 14.02c-.25.7-1.44 1.34-1.99 1.41-.51.07-1.15.1-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.06.91 2.21.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.34.07.12.07.7-.18 1.4z" />
+              </svg>
+            </span>
+          </span>
+          <span className="floating-wa-text">
+            <span className="floating-wa-title">Chat WhatsApp</span>
+            <span className="floating-wa-sub">Tanya menu &amp; pesanan</span>
+          </span>
+        </a>
+      );
+    }
+
+    // 2. Komponen utama katalog
+    function App() {
+      const [products, setProducts] = useState([]);
+      const [loading, setLoading] = useState(true);
+      const [error, setError] = useState('');
+      const [searchQuery, setSearchQuery] = useState('');
+      const [selectedOrderType, setSelectedOrderType] = useState('Semua');
+
+      // Mengambil data menu asli DapurBening dari file lokal ./produk.json
+      async function fetchProducts() {
+        setLoading(true);
+        setError('');
+
+        try {
+          const res = await fetch('https://api.npoint.io/5e47b347841223704557');
+
+          if (!res.ok) {
+            throw new Error(`Gagal memuat data (status ${res.status})`);
+          }
+
+          const data = await res.json();
+          setProducts(Array.isArray(data.products) ? data.products : []);
+        } catch (err) {
+          setError('Daftar menu belum bisa dibuka. Pastikan file produk.json berada di folder yang sama dan coba muat ulang.');
+        } finally {
+          setLoading(false);
+        }
+      }
+
+      useEffect(() => {
+        fetchProducts();
+      }, []);
+
+      // Saring data berdasarkan pencarian nama/deskripsi dan kategori
+      const normalizedQuery = searchQuery.trim().toLowerCase();
+      const filteredProducts = products.filter((product) => {
+        const safeTitle = (product.title || '').toLowerCase();
+        const safeDesc = (product.description || '').toLowerCase();
+        const matchesQuery =
+          safeTitle.includes(normalizedQuery) || safeDesc.includes(normalizedQuery);
+        const matchesCategory =
+          selectedOrderType === 'Semua' || product.category === selectedOrderType;
+        return matchesQuery && matchesCategory;
+      });
+
+      return (
+        <>
+          <Navbar />
+          <HeroSection
+            loading={loading}
+            error={error}
+            filteredCount={filteredProducts.length}
+            totalCount={products.length}
+          />
+          <main className="container" id="katalog">
+            {loading && (
+              <section aria-live="polite">
+                <div className="state-banner">
+                  <p className="state-title">Memuat daftar menu...</p>
+                  <p className="state-text" style={{ marginBottom: 0 }}>
+                    Mohon tunggu sebentar, daftar menu DapurBening sedang disiapkan.
+                  </p>
+                </div>
+                <div className="product-grid">
+                  {[1, 2, 3].map((item) => (
+                    <div key={item} className="skeleton-card" aria-hidden="true">
+                      <div className="skeleton-box skeleton-img"></div>
+                      <div className="skeleton-body">
+                        <div className="skeleton-box skeleton-line" style={{ width: '35%' }}></div>
+                        <div className="skeleton-box skeleton-line" style={{ width: '80%' }}></div>
+                        <div className="skeleton-box skeleton-line" style={{ width: '40%' }}></div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {!loading && error && (
+              <section className="state-banner state-banner--error" role="alert">
+                <h2 className="state-title">Gagal Memuat Menu</h2>
+                <p className="state-text">{error}</p>
+                <button type="button" className="retry-btn" onClick={fetchProducts}>
+                  Coba Muat Ulang
+                </button>
+              </section>
+            )}
+
+            {!loading && !error && (
+              <div className="catalog-layout">
+                <aside className="category-sidebar" aria-label="Filter berdasarkan kategori">
+                  {ORDER_TYPES.map((orderType) => (
+                    <button
+                      key={orderType}
+                      type="button"
+                      className={`category-btn ${
+                        selectedOrderType === orderType ? 'category-btn--active' : ''
+                      }`}
+                      onClick={() => setSelectedOrderType(orderType)}
+                    >
+                      {orderType}
+                    </button>
+                  ))}
+                </aside>
+
+                <div className="catalog-main">
+                  <section className="filter-bar" aria-label="Pencarian menu">
+                    <input
+                      type="search"
+                      className="filter-input"
+                      placeholder="Cari nama snack, paket nasi, minuman, atau dessert..."
+                      aria-label="Cari menu berdasarkan nama atau isi paket"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                    />
+                    <p className="price-info">
+                      Harga transparan sesuai paket. Untuk jadwal &amp; ketersediaan, silakan atur langsung via WhatsApp.
+                    </p>
+                  </section>
+
+                  {filteredProducts.length === 0 ? (
+                    <section className="state-banner" role="status">
+                      <p className="state-title" style={{ marginBottom: 0 }}>
+                        Menu tidak ditemukan
+                      </p>
+                    </section>
+                  ) : (
+                    <section className="product-grid" aria-label="Daftar menu">
+                      {filteredProducts.map((product) => (
+                        <ProductCard key={product.id} product={product} />
+                      ))}
+                    </section>
+                  )}
+                </div>
+              </div>
+            )}
+          </main>
+          <UlasanalSection />
+          <Footer />
+          <FloatingWhatsApp />
+        </>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>

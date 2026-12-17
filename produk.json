@@ -1,0 +1,202 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "title": "Snack Box Paket 1",
+      "category": "Snack Box",
+      "price": 20000,
+      "unit": "per box",
+      "min_order": "Min. order 10 box",
+      "availability": "Atur jadwal via WA",
+      "description": "Isi 1 box: Risol mayo, pudding sutra mangga, lontong isi oncom, dan pie buah.",
+      "thumbnail": "./box_1.jpg"
+    },
+    {
+      "id": 2,
+      "title": "Snack Box Paket 2",
+      "category": "Snack Box",
+      "price": 23000,
+      "unit": "per box",
+      "min_order": "Min. order 10 box",
+      "availability": "Atur jadwal via WA",
+      "description": "Isi 1 box: Macaroni schottel, risol segitiga isi rogut, pudding sutra melon, dan sosis solo.",
+      "thumbnail": "./box2.jpg"
+    },
+    {
+      "id": 3,
+      "title": "Snack Box Paket 3",
+      "category": "Snack Box",
+      "price": 20000,
+      "unit": "per box",
+      "min_order": "Min. order 10 box",
+      "availability": "Atur jadwal via WA",
+      "description": "Isi 1 box: Pudding coklat, kue soes, lemper, dan kue lumpur surga.",
+      "thumbnail": "./box3.jpg"
+    },
+    {
+      "id": 4,
+      "title": "Snack Box Paket 4",
+      "category": "Snack Box",
+      "price": 18000,
+      "unit": "per box",
+      "min_order": "Min. order 10 box",
+      "availability": "Atur jadwal via WA",
+      "description": "Isi 1 box: Pudding sutra strawberry, pie buah, kue mangkok, dan pastel isi sayur.",
+      "thumbnail": "./box4.jpg"
+    },
+    {
+      "id": 5,
+      "title": "Paket Klasik Tradisional",
+      "category": "Makanan",
+      "price": 200000,
+      "unit": "per 10 porsi",
+      "min_order": "Paket 10 porsi",
+      "availability": "Atur jadwal via WA",
+      "description": "Cocok untuk syukuran & selamatan. Nasi kuning gurih, ayam goreng lengkuas + serundeng, sambal goreng kentang ati, perkedel kentang, telur dadar rawis, urap sayur, kering tempe kacang.",
+      "thumbnail": "./tumpeng1.jpg"
+    },
+    {
+      "id": 6,
+      "title": "Paket Spesial Nusantara (Mewah)",
+      "category": "Makanan",
+      "price": 300000,
+      "unit": "per 10 porsi",
+      "min_order": "Paket 10 porsi",
+      "availability": "Atur jadwal via WA",
+      "description": "Cocok untuk ultah spesial & peresmian kantor. Nasi kuning rempah, rendang daging sapi, ayam bakar bumbu rujak, udang balado pete, telur balado utuh, perkedel daging, tumis buncis jagung muda, emping melinjo.",
+      "thumbnail": "./tumpeng2.jpg"
+    },
+    {
+      "id": 7,
+      "title": "Paket Ekonomis & Praktis",
+      "category": "Makanan",
+      "price": 200000,
+      "unit": "per 10 porsi",
+      "min_order": "Paket 10 porsi",
+      "availability": "Atur jadwal via WA",
+      "description": "Cocok untuk arisan & acara santai. Nasi kuning/uduk, ayam goreng kremes, telur balado, mie goreng Jawa, tahu/tempe bacem, lalapan timun selada, sambal terasi.",
+      "thumbnail": "./tumpeng3.jpg"
+    },
+    {
+      "id": 8,
+      "title": "Paket Tumpeng Kekinian (Non-Kolesterol / Tanpa Santan)",
+      "category": "Makanan",
+      "price": 350000,
+      "unit": "per 10 porsi",
+      "min_order": "Paket 10 porsi",
+      "availability": "Atur jadwal via WA",
+      "description": "Cocok untuk tamu yang menghindari santan & jeroan. Nasi daun jeruk/liwet teri, ayam suwir kemangi pedas, cumi asin cabe ijo, bakwan jagung crispy, telur puyuh kecap, tumis daun pepaya (tidak pahit), kerupuk udang.",
+      "thumbnail": "./tumpeng2.jpg"
+    },
+    {
+      "id": 9,
+      "title": "Greentea Ice",
+      "category": "Minuman",
+      "price": 10000,
+      "unit": "per cup",
+      "min_order": "Tanpa minimum order",
+      "availability": "Atur jadwal via WA",
+      "description": "Minuman teh hijau dingin segar buatan DapurBening.",
+      "thumbnail": "./green_tea.jpg"
+    },
+    {
+      "id": 10,
+      "title": "Matcha Ice",
+      "category": "Minuman",
+      "price": 10000,
+      "unit": "per cup",
+      "min_order": "Tanpa minimum order",
+      "availability": "Atur jadwal via WA",
+      "description": "Minuman matcha dingin creamy dan segar.",
+      "thumbnail": "./matcha.jpg"
+    },
+    {
+      "id": 11,
+      "title": "Thai Tea Ice",
+      "category": "Minuman",
+      "price": 8000,
+      "unit": "per cup",
+      "min_order": "Tanpa minimum order",
+      "availability": "Atur jadwal via WA",
+      "description": "Teh tarik khas Thailand dingin yang manis dan menyegarkan.",
+      "thumbnail": "./thai_tea.jpg"
+    },
+    {
+      "id": 12,
+      "title": "Klapertart",
+      "category": "Dessert",
+      "price": 24000,
+      "unit": "per porsi",
+      "min_order": "Min. order 5 porsi",
+      "availability": "Atur jadwal via WA",
+      "description": "Dessert kelapa muda lembut dengan aroma kayu manis dan topping pilihan.",
+      "thumbnail": "./klapertart.jpg"
+    },
+    {
+      "id": 13,
+      "title": "Buko Pandan",
+      "category": "Dessert",
+      "price": 12000,
+      "unit": "per porsi",
+      "min_order": "Min. order 5 porsi",
+      "availability": "Atur jadwal via WA",
+      "description": "Dessert segar perpaduan pandan, kelapa muda, jeli, dan kuah creamy.",
+      "thumbnail": "./buko.jpg"
+    },
+    {
+      "id": 14,
+      "title": "Kue Lumpur Surga",
+      "category": "Dessert",
+      "price": 8000,
+      "unit": "per porsi",
+      "min_order": "Min. order 5 porsi",
+      "availability": "Atur jadwal via WA",
+      "description": "Kue lembut dua lapis dengan rasa manis gurih yang lumer di mulut.",
+      "thumbnail": "./lumpursurga.jpg"
+    },
+    {
+      "id": 15,
+      "title": "Kue Ulang Tahun Black Forest / Coklat Siram",
+      "category": "Dessert",
+      "price": 120000,
+      "unit": "per kue",
+      "min_order": "Min. order 1 kue",
+      "availability": "Atur jadwal via WA",
+      "description": "Kue ulang tahun lembut dengan pilihan varian Black Forest atau Coklat Siram.",
+      "thumbnail": "./blackforest.jpg"
+    },
+    {
+      "id": 16,
+      "title": "Kue Ulang Tahun Custom",
+      "category": "Dessert",
+      "price": 150000,
+      "unit": "per kue",
+      "min_order": "Min. order 1 kue",
+      "availability": "Atur jadwal via WA",
+      "description": "Kue ulang tahun dengan desain dan tema bebas sesuai permintaan (konsultasi via WA).",
+      "thumbnail": "./kuecustom.jpg"
+    },
+    {
+      "id": 17,
+      "title": "Pudding Sutra Melon",
+      "category": "Dessert",
+      "price": 3000,
+      "unit": "per porsi",
+      "min_order": "Min. order 10 porsi",
+      "availability": "Atur jadwal via WA",
+      "description": "Pudding tekstur sutra lembut dengan rasa melon yang segar.",
+      "thumbnail": "./pudingmelon.jpg"
+    },
+    {
+      "id": 18,
+      "title": "Pudding Sutra Mangga",
+      "category": "Dessert",
+      "price": 3000,
+      "unit": "per porsi",
+      "min_order": "Min. order 10 porsi",
+      "availability": "Atur jadwal via WA",
+      "description": "Pudding tekstur sutra lembut dengan rasa mangga manis segar.",
+      "thumbnail": "./pudingmangga.jpg"
+    }
+  ]
+}
